@@ -2,13 +2,7 @@
 
 A star-shaped interactive nightlight that gently glows when you get out of bed. A sensor box beside the bed detects how close someone is and sends that information to the star. As someone approaches, the star gets brighter, and Woodstock swings up to say hello!
 
-![North Star demo](media/demo.gif)
-
-Made by Arisha Lari, Nicole Medeiros, and Sanjidah Jahan.
-
-**Blog post:** [https://sweet-pen-2cc.notion.site/Final-Project-Distance-Sensor-Night-Light-43a260a097a780f1977ef7492a19ad09]
-
-**Demo video:** [add link]
+**Demo Gif:** [add Gif]
 
 ## How it works
 
@@ -94,4 +88,4 @@ We used the explanations and suggestions to better understand the code and make 
 
 Created by Arisha Lari, Nicole Medeiros, and Sanjidah Jahan.
 
-**GitHub Repository:** [https://github.com/arishalari/coms3930-finalproject](https://github.com/arishalari/coms3930-finalproject)
+[View our blog post](https://sweet-pen-2cc.notion.site/Final-Project-Distance-Sensor-Night-Light-43a260a097a780f1977ef7492a19ad09) for more project documentation and process details ◡̈
