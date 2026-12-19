@@ -40,13 +40,13 @@ The sensor ESP32 sends the detected distance zone wirelessly to the other two bo
 
 ## Setup
 
-**Software and Libraries**
+### Software and Libraries
 
 Before uploading the code, install the Arduino IDE and the ESP32 board package. You will also need to install the Adafruit NeoPixel and ESP32Servo libraries through the Arduino IDE Library Manager.
 
 Once everything is installed, open the three Arduino sketches in the code/ folder.
 
-**Uploading the Code**
+### Uploading the Code
 
 Each ESP32 board has its own sketch that controls a different part of the project:
 
