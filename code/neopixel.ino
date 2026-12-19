@@ -8,7 +8,6 @@ const int NUM_LEDS = 16;
 
 Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
 
-// 0 = nobody near, 1 = getting up, 2 = hand close
 int zone = 0;
 
 unsigned long brightestStart = 0;
@@ -34,7 +33,6 @@ void setup() {
 
 void loop() {
 
-  // Start timer when Zone 2 is first detected
   if (zone == 2 && !wasClose) {
     brightestStart = millis();
     wasClose = true;
@@ -43,19 +41,16 @@ void loop() {
   int normalBrightness = (zone == 0) ? 10 : 35;
   int brightness;
 
-  // Stay brightest for 10 seconds
   if (wasClose && millis() - brightestStart < HOLD_TIME) {
     brightness = 100;
   }
 
-  // Gradually dim after 10 seconds
   else if (wasClose && millis() - brightestStart < HOLD_TIME + DIM_TIME) {
     unsigned long fadeTime = millis() - brightestStart - HOLD_TIME;
 
     brightness = map(fadeTime, 0, DIM_TIME, 100, normalBrightness);
   }
 
-  // Return to normal brightness
   else {
     brightness = normalBrightness;
     wasClose = false;
@@ -63,7 +58,6 @@ void loop() {
 
   strip.setBrightness(brightness);
 
-  // Same warm amber color at every brightness
   strip.fill(strip.Color(255, 120, 25));
   strip.show();
 
