@@ -17,18 +17,18 @@ void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int len) {
 }
 
 void setup() {
-  Serial.begin(115200);                                  // added
+  Serial.begin(115200);                                  
 
   servo.attach(SERVO_PIN);
   servo.write(angle);
 
   WiFi.mode(WIFI_STA);
-  Serial.println(esp_now_init() == ESP_OK ? "ESP-NOW ok" : "ESP-NOW failed");  // added
+  Serial.println(esp_now_init() == ESP_OK ? "ESP-NOW ok" : "ESP-NOW failed"); 
   esp_now_register_recv_cb(onReceive);
 }
 
 void loop() {
-  Serial.println(zone);                                  // added
+  Serial.println(zone);                                
 
   int target = (zone == 0) ? HIDDEN_ANGLE : LANDED_ANGLE;
   if (angle < target) angle++;
