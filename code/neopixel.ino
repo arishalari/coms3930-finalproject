@@ -1,4 +1,3 @@
-
 #include <WiFi.h>
 #include <esp_now.h>
 #include <Adafruit_NeoPixel.h>
@@ -38,8 +37,14 @@ void loop() {
     wasClose = true;
   }
 
-  int normalBrightness = (zone == 0) ? 10 : 35;
+  int normalBrightness;
   int brightness;
+
+  if (zone == 0) {
+    normalBrightness = 10;
+  } else {
+    normalBrightness = 35;
+  }
 
   if (wasClose && millis() - brightestStart < HOLD_TIME) {
     brightness = 100;
