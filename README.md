@@ -1,6 +1,6 @@
 # 🌟 Night Light 🌟
 
-A star-shaped interactive nightlight that gently glows when you get out of bed. A sensor box beside the bed detects how close someone is and sends that information to the star. As someone approaches, the star gets brighter, and Woodstock swings up to say hello!
+A star-shaped interactive nightlight that gently glows when you get out of bed. A sensor box beside the bed detects how close someone is and sends that information to the star. As someone approaches, the star gets brighter, and Woodstock rises up to say hello!
 
 ![Demo GIF](media/ces%20-%20final.gif)
 
