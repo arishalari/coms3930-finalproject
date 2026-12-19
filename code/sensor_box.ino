@@ -4,13 +4,10 @@
 const int TRIG_PIN = 26;
 const int ECHO_PIN = 27;
 
-// sends to the other boards
 uint8_t broadcastAddress[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 
-// zone - 0 = nobody near, 1 = getting up, 2 = hand close
 int zone = 0;
 
-// sends a sound pulse and returns the distance
 float readDistance() {
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
@@ -21,7 +18,6 @@ float readDistance() {
   long duration = pulseIn(ECHO_PIN, HIGH, 30000);
   delay(30);
 
- // no echo means nothing is close
   if (duration == 0) return 300;
   return duration / 58.0;
 }
@@ -31,7 +27,7 @@ void setup() {
   pinMode(TRIG_PIN, OUTPUT);
   pinMode(ECHO_PIN, INPUT);
 
-  //esp-now set up 
+  //esp-now setup 
   WiFi.mode(WIFI_STA);
   esp_now_init();
 
@@ -41,7 +37,6 @@ void setup() {
 }
 
 void loop() {
-  // average 3 readings to smooth out jumpy values
   float distance = (readDistance() + readDistance() + readDistance()) / 3;
 
   if (distance < 30) {
@@ -54,7 +49,6 @@ void loop() {
 
   esp_now_send(broadcastAddress, (uint8_t *)&zone, sizeof(zone));
 
-  // print to serial monitor for testing
   Serial.print(distance);
   Serial.print(" cm   zone ");
   Serial.println(zone);
