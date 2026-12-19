@@ -2,7 +2,7 @@
 
 A star-shaped interactive nightlight that gently glows when you get out of bed. A sensor box beside the bed detects how close someone is and sends that information to the star. As someone approaches, the star gets brighter, and Woodstock swings up to say hello!
 
-**Demo Gif:** [media/ces - final.gif]
+**Demo Gif:** (media/ces%20-%20final.gif)
 
 ## How it works
 
